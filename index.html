@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីអ្នកនិទានរឿង & ប្តូរសម្លេង</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Siemreap&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Dark Theme & Fonts */
+        html, body {
+            height: 100%;
+        }
+        body {
+            font-family: 'Battambang', cursive;
+            /* Deep Space background */
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0; /* text-slate-200 */
+            min-height: 100vh;
+        }
+
+        /* Enhanced Glass Panel Style */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05); /* Lighter background for better contrast */
+            backdrop-filter: blur(25px); /* Stronger blur */
+            border: 1px solid rgba(255, 255, 255, 0.1); /* Visible, crisp border */
+            border-radius: 32px; /* Extra rounded */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.02); /* Multi-level shadow */
+            transition: all 0.4s ease;
+        }
+
+        /* Textarea and Input focus */
+        textarea, select, input[type="file"] {
+            font-family: 'Siemreap', sans-serif;
+            resize: none;
+            transition: border 0.3s, box-shadow 0.3s;
+            background-color: #1e293b; /* slate-800 */
+            border-color: #475569; /* slate-600 */
+        }
+        textarea:focus, select:focus {
+             box-shadow: 0 0 15px #14b8a6; /* Cyan/Teal glow for focus */
+             border-color: #14b8a6; /* Teal-500 */
+        }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px; 
+            width: 20px;
+            border-radius: 50%;
+            background: #14b8a6; /* Teal Accent */
+            margin-top: -8px; 
+            cursor: pointer;
+            box-shadow: 0 0 10px #14b8a6;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.15); 
+            border-radius: 2px;
+        }
+
+        /* General button styling */
+        button {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Specific Button Colors */
+        #speakBtn { background-color: #14b8a6; color: #1e293b; } /* Teal-500 */
+        #speakBtn:hover { background-color: #0d9488; } 
+
+        #stopBtn { background-color: #ef4444; color: white; } /* Red-500 */
+        #stopBtn:hover { background-color: #dc2626; }
+
+        .subtitle-btn { background-color: #f97316; color: white; } /* Orange-500 for Export */
+        .subtitle-btn:hover { background-color: #ea580c; }
+        
+        .copy-btn { background-color: #3b82f6; color: white; } /* Blue-500 for Copy/Translate */
+        .copy-btn:hover { background-color: #2563eb; }
+
+        /* Premium Button Style */
+        .premium-btn {
+            background: linear-gradient(90deg, #f59e0b, #facc15); /* Yellow/Amber Gradient */
+            color: #1f2937;
+        }
+        .premium-btn:hover {
+            background: linear-gradient(90deg, #d97706, #facc15);
+        }
+
+        /* File Input Customization */
+        #videoInput {
+            color: #94a3b8; /* slate-400 */
+        }
+        #videoInput::file-selector-button {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12 min-h-screen flex justify-center">
+
+    <div class="glass-panel w-full max-w-7xl p-8 md:p-16 relative">
+        
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-teal-400 mb-3 tracking-wider">
+                <i class="fa-solid fa-microphone-lines mr-4"></i> អ្នកនិទានរឿង វេទមន្ត
+            </h1>
+            <p class="text-gray-400 text-lg md:text-2xl font-normal">បង្កើតរឿង បកប្រែ កែសម្រួលសម្លេង និងបង្កើត Subtitle ក្នុងកម្មវិធីតែមួយ</p>
+        </header>
+        
+        <!-- Video Input and Player Section (Card Style) -->
+        <div class="mb-12 p-8 rounded-3xl bg-gray-700/20 border border-gray-600 shadow-2xl">
+            <label class="text-2xl font-bold text-sky-300 mb-6 block border-b border-gray-600 pb-3"><i class="fa-solid fa-video mr-3"></i> បញ្ចូល/មើលវីដេអូ</label>
+            
+            <!-- File Input with Custom Styling -->
+            <input type="file" id="videoInput" accept="video/*" class="w-full text-base 
+                file:mr-4 file:py-3 file:px-6
+                file:rounded-full file:border-0
+                file:text-base file:font-bold
+                file:bg-cyan-600 file:text-white
+                hover:file:bg-cyan-700
+                mb-6 cursor-pointer
+            "/>
+
+            <!-- Video Size Control -->
+            <div class="mt-4 mb-6">
+                <label class="block text-base font-semibold text-gray-400 mb-3"><i class="fa-solid fa-expand mr-2"></i> ទំហំវីដេអូ (Video Size)</label>
+                <div class="flex flex-wrap gap-6">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="videoSize" value="sm" onclick="setVideoSize('max-h-64')" class="form-radio text-teal-500 h-5 w-5 border-gray-500">
+                        <span class="text-base text-gray-300">តូច (Small)</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="videoSize" value="md" checked onclick="setVideoSize('max-h-96')" class="form-radio text-teal-500 h-5 w-5 border-gray-500">
+                        <span class="text-base text-gray-300">មធ្យម (Medium)</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" name="videoSize" value="lg" onclick="setVideoSize('max-h-[80vh]')" class="form-radio text-teal-500 h-5 w-5 border-gray-500">
+                        <span class="text-base text-gray-300">ធំ (Large)</span>
+                    </label>
+                </div>
+            </div>
+            <!-- Video Player Element -->
+            <video id="videoPlayer" controls class="w-full max-h-96 rounded-2xl bg-black border-4 border-gray-700 hidden transition-all duration-500 shadow-2xl"></video>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Left Side: Input Text -->
+            <div class="flex flex-col space-y-6">
+                <div class="flex justify-between items-center pb-2 border-b border-gray-700">
+                    <label class="text-2xl font-bold text-cyan-300"><i class="fa-solid fa-pen-nib mr-2"></i> អត្ថបទដើម</label>
+                    <button onclick="clearText('inputText')" class="text-sm bg-red-600/50 hover:bg-red-600 text-red-100 px-4 py-2 rounded-lg font-medium shadow-lg">
+                        <i class="fa-solid fa-trash-alt mr-1"></i> លុបទាំងអស់
+                    </button>
+                </div>
+                <textarea id="inputText" class="w-full h-80 p-6 rounded-2xl border-2 focus:ring-4 focus:ring-cyan-500/30 text-white placeholder-gray-500 shadow-inner text-lg" placeholder="សរសេររឿងនិទាន ឬអត្ថបទរបស់អ្នកនៅទីនេះ..."></textarea>
+                
+                <!-- Translation Simulation Button -->
+                <button onclick="copyToOutput()" class="copy-btn text-white py-4 rounded-xl font-bold transition flex items-center justify-center gap-3 text-xl shadow-xl hover:shadow-blue-500/50">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> ចម្លងទៅប្រអប់អាន (ឬបកប្រែ)
+                </button>
+            </div>
+
+            <!-- Right Side: Controls & Output -->
+            <div class="flex flex-col space-y-6">
+                <div class="flex justify-between items-center pb-2 border-b border-gray-700">
+                    <label class="text-2xl font-bold text-teal-300"><i class="fa-solid fa-volume-high mr-2"></i> ការកំណត់កែសម្រួលសម្លេង</label>
+                    <div id="status" class="text-base text-teal-400 hidden bg-teal-400/20 p-2 rounded-xl px-4 font-semibold shadow-md">កំពុងអាន...</div>
+                </div>
+
+                <!-- Voice Controls Panel -->
+                <div class="bg-gray-700/20 p-6 rounded-3xl border border-gray-600 shadow-2xl space-y-6">
+                    
+                    <!-- Language Selection -->
+                    <div>
+                        <label class="block text-base text-gray-400 mb-2">ភាសា និងសម្លេង (Voice Selection)</label>
+                        <select id="voiceSelect" class="w-full border-2 rounded-xl p-3.5 text-base focus:outline-none text-white">
+                            <option value="">កំពុងស្វែងរកសម្លេង...</option>
+                        </select>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="setPreset('normal')" class="bg-gray-600 hover:bg-gray-500 py-3 rounded-xl text-base font-bold shadow-md">ធម្មតា</button>
+                        <button onclick="setPreset('chipmunk')" class="bg-gray-600 hover:bg-gray-500 py-3 rounded-xl text-base font-bold shadow-md">តុក្កតា (Chipmunk)</button>
+                        <button onclick="setPreset('demon')" class="bg-gray-600 hover:bg-gray-500 py-3 rounded-xl text-base font-bold shadow-md">យក្ស (Deep)</button>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="space-y-6 pt-2">
+                        <!-- Volume Control -->
+                        <div>
+                            <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <span>កម្រិតឮ (Volume)</span>
+                                <span id="volumeValue" class="text-teal-400 font-mono">1</span>
+                            </div>
+                            <input type="range" id="volume" min="0" max="1" value="1" step="0.1" class="w-full">
+                        </div>
+                        
+                        <!-- Pitch Control -->
+                        <div>
+                            <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <span>កម្រិតសម្លេង (Pitch)</span>
+                                <span id="pitchValue" class="text-teal-400 font-mono">1</span>
+                            </div>
+                            <input type="range" id="pitch" min="0.1" max="2" value="1" step="0.1" class="w-full">
+                        </div>
+                        
+                        <!-- Rate Control -->
+                        <div>
+                            <div class="flex justify-between text-sm text-gray-400 mb-2">
+                                <span>ល្បឿន (Rate)</span>
+                                <span id="rateValue" class="text-teal-400 font-mono">1</span>
+                            </div>
+                            <input type="range" id="rate" min="0.1" max="3" value="1" step="0.1" class="w-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text to Read -->
+                <textarea id="outputText" class="w-full h-44 p-6 rounded-2xl border-2 focus:ring-4 focus:ring-teal-500/30 text-white placeholder-gray-500 shadow-inner text-lg" placeholder="អត្ថបទសម្រាប់អាននឹងបង្ហាញនៅទីនេះ..."></textarea>
+
+                <!-- Play/Stop/Export Buttons -->
+                <div class="grid grid-cols-3 gap-4">
+                    <button id="speakBtn" class="py-4 rounded-xl font-bold transition shadow-xl hover:shadow-teal-500/50 flex items-center justify-center gap-3 text-xl">
+                        <i class="fa-solid fa-play"></i> អាន
+                    </button>
+                    <button id="stopBtn" class="py-4 rounded-xl font-bold transition shadow-xl hover:shadow-red-500/50 flex items-center justify-center gap-3 text-xl">
+                        <i class="fa-solid fa-stop"></i> ឈប់
+                    </button>
+                    <!-- EXPORT SUBTITLE BUTTON -->
+                    <button onclick="exportSubtitle()" class="subtitle-btn py-4 rounded-xl font-bold transition shadow-xl hover:shadow-orange-500/50 flex items-center justify-center gap-3 text-xl">
+                        <i class="fa-solid fa-download"></i> Subtitle
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Section/Status -->
+        <div id="paymentSection" class="mt-16 p-8 rounded-3xl glass-panel text-center">
+            <h2 class="text-3xl font-bold text-yellow-400 mb-4"><i class="fa-solid fa-crown mr-2"></i> ដោះសោរមុខងារពិសេស (Unlock Premium)</h2>
+            <p class="text-gray-400 mb-8 max-w-3xl mx-auto text-lg">
+                សូមគាំទ្រអ្នកអភិវឌ្ឍន៍ដើម្បីដោះសោរមុខងារបន្ថែមដូចជា ការសន្សំ Subtitle ទៅក្នុង Cloud និងសំឡេង AI គុណភាពខ្ពស់។
+            </p>
+            <button onclick="simulatePayment()" class="premium-btn py-3 px-10 rounded-xl font-bold transition shadow-2xl text-2xl flex items-center justify-center gap-3 mx-auto hover:shadow-yellow-500/50">
+                <i class="fa-solid fa-dollar-sign"></i> បង់ប្រាក់ជាមួយ បាគង (Simulated)
+            </button>
+        </div>
+        
+        <!-- Premium Active Message -->
+        <div id="premiumActiveMessage" class="mt-16 p-8 rounded-3xl bg-green-900/40 border border-green-600 text-center hidden shadow-2xl">
+            <h2 class="text-4xl font-extrabold text-green-400 mb-3"><i class="fa-solid fa-lock-open mr-3"></i> មុខងារ Premium ត្រូវបានដោះសោរហើយ!</h2>
+            <p class="text-gray-300 text-xl">សូមអរគុណ! អ្នកអាចប្រើប្រាស់មុខងារទាំងអស់ដោយគ្មានដែនកំណត់។</p>
+        </div>
+        
+        <!-- Footer Note -->
+        <div class="mt-16 text-center text-gray-500 text-sm">
+            <p>ចំណាំ: សម្លេងភាសាខ្មែរអាស្រ័យលើឧបករណ៍របស់អ្នក (Android/iOS ដំណើរការបានល្អជាង Windows) | រចនាដោយសេចក្ដីស្រឡាញ់</p>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Bakong Payment Simulation -->
+    <div id="paymentModal" class="fixed inset-0 bg-gray-900 bg-opacity-80 z-50 flex items-center justify-center hidden p-4">
+        
+        <!-- Step 1: Bakong QR Scan -->
+        <div id="paymentStep1" class="glass-panel p-8 w-full max-w-md text-center">
+            <h3 class="text-3xl font-bold text-teal-400 mb-6"><i class="fa-solid fa-qrcode mr-2"></i> បង់ប្រាក់ជាមួយ បាគង</h3>
+            <p class="text-gray-300 mb-6 text-lg">
+                សូមស្កេន QR Code ខាងក្រោមដើម្បីបង់ប្រាក់ចំនួន <span class="text-yellow-400 font-extrabold text-xl">$10.00</span>
+            </p>
+            
+            <!-- QR Code Placeholder -->
+            <img src="https://placehold.co/280x280/14b8a6/ffffff?text=Bakong+QR+Code" 
+                 alt="Bakong QR Code Placeholder" class="mx-auto my-8 rounded-xl shadow-2xl border-4 border-teal-500"/>
+            
+            <p class="text-red-400 mb-8 font-medium">
+                ចំណាំ: នេះគឺជាការធ្វើត្រាប់តាម (Simulation) ប៉ុណ្ណោះ។
+            </p>
+
+            <button onclick="confirmBakongPayment()" class="bg-teal-600 hover:bg-teal-700 text-white py-3 px-8 rounded-xl font-semibold text-lg w-full mb-3 shadow-lg">
+                <i class="fa-solid fa-check-circle mr-2"></i> បញ្ជាក់ការទូទាត់ (Simulated)
+            </button>
+            <button onclick="closePaymentModal()" class="bg-gray-600 hover:bg-gray-700 text-gray-300 py-3 px-6 rounded-xl font-semibold w-full shadow-lg">
+                បោះបង់
+            </button>
+        </div>
+
+        <!-- Step 2: Success Confirmation -->
+        <div id="paymentStep2" class="glass-panel p-8 w-full max-w-md text-center hidden">
+            <h3 class="text-3xl font-bold text-green-400 mb-6"><i class="fa-solid fa-medal mr-2"></i> ការដោះសោរជោគជ័យ!</h3>
+            <p class="text-gray-300 mb-8 text-lg">
+                អបអរសាទរ! មុខងារ Premium ទាំងអស់ត្រូវបានដោះសោរហើយ។ សូមចាប់ផ្តើមប្រើប្រាស់!
+            </p>
+            <button onclick="closePaymentModal()" class="bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-xl font-semibold text-lg shadow-lg">
+                បិទ
+            </button>
+        </div>
+    </div>
+    <!-- End Custom Modal -->
+
+    <script>
+        // --- Core App Variables ---
+        const synth = window.speechSynthesis;
+        const inputTxt = document.getElementById('outputText'); 
+        const voiceSelect = document.getElementById('voiceSelect');
+        const pitch = document.getElementById('pitch');
+        const pitchValue = document.getElementById('pitchValue');
+        const rate = document.getElementById('rate');
+        const rateValue = document.getElementById('rateValue');
+        const volume = document.getElementById('volume');
+        const volumeValue = document.getElementById('volumeValue');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const statusDiv = document.getElementById('status');
+        const videoInput = document.getElementById('videoInput');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        // --- Payment/Premium Variables ---
+        const paymentModal = document.getElementById('paymentModal');
+        const paymentStep1 = document.getElementById('paymentStep1');
+        const paymentStep2 = document.getElementById('paymentStep2');
+        const paymentSection = document.getElementById('paymentSection');
+        const premiumActiveMessage = document.getElementById('premiumActiveMessage');
+
+        let isPremium = false; // State variable to track premium status
+        let voices = [];
+
+        // Load Voices
+        function populateVoiceList() {
+            voices = synth.getVoices();
+            voiceSelect.innerHTML = '';
+
+            voices.forEach((voice) => {
+                const option = document.createElement('option');
+                option.textContent = `${voice.name} (${voice.lang})`;
+                option.setAttribute('data-lang', voice.lang);
+                option.setAttribute('data-name', voice.name);
+                voiceSelect.appendChild(option);
+            });
+            
+            // Try to auto-select a Khmer voice if available
+            const khmerVoice = voices.find(v => v.lang.includes('km'));
+            if (khmerVoice) {
+                voiceSelect.value = `${khmerVoice.name} (${khmerVoice.lang})`;
+            }
+        }
+
+        populateVoiceList();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+
+        // Sliders Update Text
+        pitch.oninput = () => pitchValue.textContent = pitch.value;
+        rate.oninput = () => rateValue.textContent = rate.value;
+        volume.oninput = () => volumeValue.textContent = volume.value;
+
+        // Speak Function
+        function speak() {
+            if (synth.speaking) {
+                console.error('speechSynthesis.speaking');
+                return;
+            }
+            if (inputTxt.value !== '') {
+                const utterThis = new SpeechSynthesisUtterance(inputTxt.value);
+                
+                const selectedOption = voiceSelect.selectedOptions[0].getAttribute('data-name');
+                for (let i = 0; i < voices.length; i++) {
+                    if (voices[i].name === selectedOption) {
+                        utterThis.voice = voices[i];
+                        break;
+                    }
+                }
+                
+                utterThis.pitch = pitch.value;
+                utterThis.rate = rate.value;
+                utterThis.volume = volume.value; // Apply volume control
+
+                utterThis.onstart = () => {
+                    statusDiv.classList.remove('hidden');
+                    speakBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+
+                utterThis.onend = () => {
+                    statusDiv.classList.add('hidden');
+                    speakBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+
+                utterThis.onerror = (event) => {
+                    console.error('SpeechSynthesisUtterance.onerror');
+                    statusDiv.classList.add('hidden');
+                    speakBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+
+                synth.speak(utterThis);
+            }
+        }
+
+        // Video Resizing Function
+        function setVideoSize(sizeClass) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const sizeClasses = ['max-h-64', 'max-h-96', 'max-h-[80vh]'];
+            
+            sizeClasses.forEach(cls => {
+                videoPlayer.classList.remove(cls);
+            });
+            
+            videoPlayer.classList.add(sizeClass);
+        }
+
+        // Helper function to format milliseconds to SRT time format: HH:MM:SS,mmm
+        function formatTime(ms) {
+            const hours = Math.floor(ms / 3600000);
+            ms %= 3600000;
+            const minutes = Math.floor(ms / 60000);
+            ms %= 60000;
+            const seconds = Math.floor(ms / 1000);
+            const milliseconds = ms % 1000;
+
+            return [
+                String(hours).padStart(2, '0'),
+                String(minutes).padStart(2, '0'),
+                String(seconds).padStart(2, '0')
+            ].join(':') + ',' + String(milliseconds).padStart(3, '0');
+        }
+
+        // Export Subtitle Function with Proportional Timing
+        function exportSubtitle() {
+            // Note: In a real app, this feature might be locked behind 'isPremium' check.
+            const textToExport = document.getElementById('outputText').value.trim();
+            
+            if (textToExport === '') {
+                console.warn('មិនអាចបញ្ចេញ Subtitle ទទេបានទេ។ សូមបញ្ចូលអត្ថបទនៅក្នុងប្រអប់អាន។');
+                return;
+            }
+
+            const segments = textToExport.split(/\n{2,}/g).filter(s => s.trim().length > 0);
+            
+            if (segments.length === 0) {
+                console.warn('មិនមានផ្នែក (Segments) សម្រាប់ Subtitle ទេ។');
+                return;
+            }
+
+            const totalRawLength = segments.map(s => s.replace(/\s/g, '').length).reduce((sum, length) => sum + length, 0);
+            const rateFactor = parseFloat(rate.value);
+            
+            const AVG_CHARS_PER_SECOND = 15;
+            const totalDurationSeconds = (totalRawLength / AVG_CHARS_PER_SECOND) / rateFactor;
+            
+            let srtContent = '';
+            let currentTimeMs = 0;
+            
+            segments.forEach((segment, index) => {
+                const segmentText = segment.trim();
+                const segmentLength = segmentText.replace(/\s/g, '').length; 
+                
+                const durationProportion = segmentLength / totalRawLength;
+                const segmentDurationSeconds = totalDurationSeconds * durationProportion;
+                const segmentDurationMs = Math.round(segmentDurationSeconds * 1000);
+
+                const startTimeMs = currentTimeMs;
+                const endTimeMs = currentTimeMs + segmentDurationMs;
+
+                // Build SRT block
+                srtContent += `${index + 1}\n`;
+                srtContent += `${formatTime(startTimeMs)} --> ${formatTime(endTimeMs)}\n`;
+                srtContent += `${segmentText}\n\n`;
+
+                currentTimeMs = endTimeMs;
+            });
+            
+            // Create a Blob containing the SRT content
+            const blob = new Blob([srtContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            // Create a temporary link element for download
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'សម្រាយរឿង_Timed_Subtitle.srt';
+            
+            // Trigger download
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            
+            URL.revokeObjectURL(url);
+            
+            console.log("Subtitle ត្រូវបានបញ្ចេញដោយជោគជ័យជាមួយការចាប់ពេលវេលាសមាមាត្រ។");
+        }
+
+
+        // Event Listeners
+        speakBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            speak();
+        });
+
+        stopBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            synth.cancel();
+            statusDiv.classList.add('hidden');
+            speakBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        });
+
+        // Helper Functions
+        function clearText(id) {
+            document.getElementById(id).value = '';
+        }
+
+        function copyToOutput() {
+            const source = document.getElementById('inputText').value;
+            if(!source) return;
+            document.getElementById('outputText').value = source;
+        }
+
+        // Updated Presets 
+        function setPreset(type) {
+            synth.cancel();
+            
+            if (type === 'normal') {
+                pitch.value = 1;
+                rate.value = 1;
+                volume.value = 1; 
+            } else if (type === 'chipmunk') {
+                pitch.value = 1.8;
+                rate.value = 1.1;
+                volume.value = 1; 
+            } else if (type === 'demon') {
+                pitch.value = 0.5;
+                rate.value = 0.8;
+                volume.value = 1; 
+            }
+            // Update UI
+            pitchValue.textContent = pitch.value;
+            rateValue.textContent = rate.value;
+            volumeValue.textContent = volume.value; 
+        }
+
+        // Video Upload Logic
+        videoInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.type.startsWith('video/')) {
+                    const videoURL = URL.createObjectURL(file);
+                    videoPlayer.src = videoURL;
+                    videoPlayer.classList.remove('hidden');
+                    videoPlayer.load();
+                    
+                    setVideoSize('max-h-96'); 
+                } else {
+                    console.error("The selected file is not a video."); 
+                    videoPlayer.src = '';
+                    videoPlayer.classList.add('hidden');
+                }
+            } else {
+                videoPlayer.src = '';
+                videoPlayer.classList.add('hidden');
+            }
+        });
+
+        // --- Payment Simulation Functions ---
+        
+        function updateUIForPremium() {
+            if (isPremium) {
+                paymentSection.classList.add('hidden');
+                premiumActiveMessage.classList.remove('hidden');
+            } else {
+                paymentSection.classList.remove('hidden');
+                premiumActiveMessage.classList.add('hidden');
+            }
+        }
+
+        function simulatePayment() {
+            if (!isPremium) {
+                paymentStep2.classList.add('hidden');
+                paymentStep1.classList.remove('hidden');
+                paymentModal.classList.remove('hidden');
+            } else {
+                // Use custom log instead of alert
+                console.log("អ្នកបានដោះសោរមុខងារ Premium រួចហើយ។"); 
+            }
+        }
+
+        function confirmBakongPayment() {
+            // Simulate API latency before success
+            setTimeout(() => {
+                // 1. Set Premium Status to true
+                isPremium = true;
+                
+                // 2. Show Success Modal step
+                paymentStep1.classList.add('hidden');
+                paymentStep2.classList.remove('hidden');
+
+                // 3. Update main UI *after* modal is closed (optional, but cleaner)
+                // But for simplicity, we update it immediately here:
+                updateUIForPremium();
+
+            }, 500); // 0.5 second delay
+        }
+
+        function closePaymentModal() {
+            paymentModal.classList.add('hidden');
+        }
+
+        // Initialize UI state on load
+        window.onload = updateUIForPremium;
+    </script>
+</body>
+</html>
